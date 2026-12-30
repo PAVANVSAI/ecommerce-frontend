@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-
+import API_URL from "../src/config/api";
 function Login({ onLoginSuccess, onBack }) {
   const [isRegister, setIsRegister] = useState(false);
 
@@ -42,7 +42,7 @@ function Login({ onLoginSuccess, onBack }) {
     try {
       if (isRegister) {
         const response = await fetch(
-          "http://localhost:8080/api/users/register",
+          `${API_URL}/api/users/register`,
           {
             method: "POST",
             headers: {
@@ -75,7 +75,7 @@ function Login({ onLoginSuccess, onBack }) {
       }
 
       const response = await fetch(
-        "http://localhost:8080/api/users/login",
+        `${API_URL}/api/users/login`,
         {
           method: "POST",
           headers: {
