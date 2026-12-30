@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import API_URL from "../src/config/api";
+import API_URL from "./config/api";
 function Login({ onLoginSuccess, onBack }) {
   const [isRegister, setIsRegister] = useState(false);
 

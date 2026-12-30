@@ -1,3 +1,4 @@
+
 import API_URL from "./config/api";
 
 async function apiRequest(endpoint) {
@@ -19,13 +20,17 @@ async function apiRequest(endpoint) {
 }
 
 export function getProducts() {
-  return apiRequest("/products");
+  return apiRequest("/api/products");
 }
 
 export function searchProducts(name) {
-  return apiRequest(`/products/search?name=${encodeURIComponent(name)}`);
+  return apiRequest(
+    `/api/products/search?name=${encodeURIComponent(name)}`
+  );
 }
 
 export function filterProducts(minPrice, maxPrice) {
-  return apiRequest(`/products/filter?minPrice=${minPrice}&maxPrice=${maxPrice}`);
+  return apiRequest(
+    `/api/products/filter?minPrice=${minPrice}&maxPrice=${maxPrice}`
+  );
 }
