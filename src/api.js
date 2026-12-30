@@ -1,53 +1,32 @@
-const API_URL = "https://ecommerce-backend-ecmj.onrender.com/api";
 
-export async function getProducts() {
+const API_URL = "http://localhost:8080/api";
+
+async function apiRequest(endpoint) {
   const token = localStorage.getItem("token");
 
-  const response = await fetch(`${API_URL}/products`, {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
-  });
+  const headers = {};
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const response = await fetch(`${API_URL}${endpoint}`, { headers });
 
   if (!response.ok) {
-    throw new Error("Failed to fetch products");
+    throw new Error(`API request failed: ${response.status}`);
   }
 
   return response.json();
 }
-export async function searchProducts(name) {
-  const token = localStorage.getItem("token");
 
-  const response = await fetch(
-    `${API_URL}/products/search?name=${encodeURIComponent(name)}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error("Failed to search products");
-  }
-
-  return response.json();
+export function getProducts() {
+  return apiRequest("/products");
 }
-export async function filterProducts(minPrice, maxPrice) {
-  const token = localStorage.getItem("token");
 
-  const response = await fetch(
-    `${API_URL}/products/filter?minPrice=${minPrice}&maxPrice=${maxPrice}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
-    }
-  );
+export function searchProducts(name) {
+  return apiRequest(`/products/search?name=${encodeURIComponent(name)}`);
+}
 
-  if (!response.ok) {
-    throw new Error("Failed to filter products");
-  }
-
-  return response.json();
+export function filterProducts(minPrice, maxPrice) {
+  return apiRequest(`/products/filter?minPrice=${minPrice}&maxPrice=${maxPrice}`);
 }

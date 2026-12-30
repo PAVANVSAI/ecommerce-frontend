@@ -1,41 +1,16 @@
-# Ecommerce Frontend
+# React + Vite
 
-Frontend for the Ecommerce application, built with React and Vite.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Tech stack
+Currently, two official plugins are available:
 
-- React 19
-- Vite
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Getting started
+## React Compiler
 
-### Prerequisites
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- Node.js 18 or later
-- npm
+## Expanding the ESLint configuration
 
-### Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-Open the local address printed by Vite in your browser.
-
-## Available scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Starts the development server |
-| `npm run build` | Creates a production build |
-| `npm run lint` | Runs ESLint |
-| `npm run preview` | Previews the production build locally |
-
-## Related repository
-
-- [Ecommerce Spring Boot backend](https://github.com/PAVANVSAI/ecommerce-springboot-backend)
-
-## Notes
-
-This repository contains the frontend application. Configure it to use a locally running backend before using it in development. Keep all environment-specific values outside version control.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
